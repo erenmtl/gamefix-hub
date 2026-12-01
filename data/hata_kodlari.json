@@ -7,7 +7,7 @@
       "oyun": "GTA 6",
       "oyun_hub_url": "/gta-6-hata-cozumleri.html",
       "hata_kodu": "ERR_GFX_STATE / DX12 Crash",
-      "issue_id": 12,
+      "issue_id": 57,
       "oncelik": 1,
       "tek_cumle_ozet": "GTA 6'da RAGE 9 motoru DirectX 12 gölgelendirici önbelleği, VRAM taşması ve Rockstar Launcher kaynaklı açılmama/çökme çözümü.",
       "varyant_yazimlari": [
@@ -430,7 +430,7 @@
       "oyun": "League of Legends",
       "oyun_hub_url": "/lol-hata-cozumleri.html",
       "hata_kodu": "VAN 128",
-      "issue_id": 9,
+      "issue_id": 58,
       "varyant_yazimlari": [
         "VAN 128",
         "Vanguard 128",
@@ -553,7 +553,7 @@
       "oyun": "GTA V",
       "oyun_hub_url": "/gtav-fivem-hata-cozumleri.html",
       "hata_kodu": "ERR_GFX_D3D_INIT",
-      "issue_id": 12,
+      "issue_id": 13,
       "varyant_yazimlari": [
         "err_gfx_d3d_init gta 5",
         "ERR_GFX_D3D_INIT",
@@ -880,7 +880,7 @@
       "oyun": "Minecraft",
       "oyun_hub_url": "/minecraft-hata-cozumleri.html",
       "hata_kodu": "Exit Code 1 (Çıkış Kodu: 1)",
-      "issue_id": 15,
+      "issue_id": 17,
       "varyant_yazimlari": [
         "minecraft exit code 1",
         "çıkış kodu 1 minecraft",
@@ -975,7 +975,7 @@
       "oyun": "Red Dead Redemption 2",
       "oyun_hub_url": "/red-dead-redemption-2-hata-cozumleri.html",
       "hata_kodu": "ERR_GFX_STATE",
-      "issue_id": 19,
+      "issue_id": 35,
       "varyant_yazimlari": [
         "ERR_GFX_STATE",
         "rdr2 err_gfx_state",
@@ -1271,7 +1271,7 @@
       "oyun": "Mount & Blade II: Bannerlord",
       "oyun_hub_url": "/mount-and-blade-2-bannerlord-hata-cozumleri.html",
       "hata_kodu": "d3d_device_context_->Map",
-      "issue_id": 18,
+      "issue_id": 34,
       "varyant_yazimlari": [
         "d3d_device_context",
         "d3d_device_context_map",
@@ -1372,7 +1372,7 @@
       "oyun": "EA Sports FC 25",
       "oyun_hub_url": "/fc25-hata-cozumleri.html",
       "hata_kodu": "EA AntiCheat Hatası (115 / 7)",
-      "issue_id": 14,
+      "issue_id": 15,
       "varyant_yazimlari": [
         "fc 25 anticheat hatası",
         "ea anticheat service encountered an error",
@@ -1473,7 +1473,7 @@
       "oyun": "Black Myth: Wukong",
       "oyun_hub_url": "/black-myth-wukong-hata-cozumleri.html",
       "hata_kodu": "Out of Video Memory",
-      "issue_id": 25,
+      "issue_id": 42,
       "varyant_yazimlari": [
         "out of video memory wukong",
         "black myth wukong out of video memory",

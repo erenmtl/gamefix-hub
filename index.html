@@ -168,7 +168,7 @@
             <a
               href="#tabContent-ai-lab"
               role="menuitem"
-              onclick="toggleToolsDropdown(false); switchTab('ai-lab'); setTimeout(function(){ document.getElementById('crashLogDropzone')?.scrollIntoView({behavior:'smooth'}); }, 80);"
+              onclick="toggleToolsDropdown(false); switchTab('ai-lab'); var d = document.getElementById('secondaryDiagDetails'); if (d) d.open = true; setTimeout(function(){ document.getElementById('crashLogDropZone')?.scrollIntoView({behavior:'smooth', block:'center'}); }, 80);"
               class="flex items-start gap-2.5 p-2.5 rounded-xl hover:bg-white/5 transition"
             >
               <span class="oc-monogram oc-monogram-sm" aria-hidden="true">LOG</span>
@@ -496,7 +496,7 @@
         </div>
 
         <!-- Enter Arama Sonuçları Kutusu (Varsayılan Gizli, Enter'a Basınca Açılır) -->
-        <div id="heroInlineSearchResults" class="hidden max-w-4xl mx-auto pt-6 mt-6 border-t border-white/10 space-y-3 text-left"></div>
+        <div id="heroSearchResultsSection" class="hidden max-w-4xl mx-auto pt-6 mt-6 border-t border-white/10 space-y-3 text-left"></div>
       </section>
 
       <!-- 2. EN ÇOK BAKILAN HATALAR (Görsel Kartlar & Hızlı Kategori Filtresi) -->
@@ -948,7 +948,7 @@
           <button
             onclick="switchTab('ai-lab')"
             id="tabBtn-ai-lab"
-            class="tab-btn active-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap"
+            class="tab-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 whitespace-nowrap"
           >
             <span>AI Arıza Çözümleyici</span>
           </button>
@@ -971,12 +971,12 @@
         </div>
 
         <!-- Kategori Filtresi (Seçili Oyun Rehberleri görünümü için) -->
-        <div class="flex items-center gap-1.5 overflow-x-auto text-xs" id="categoryPills">
-          <button onclick="setCategory('all')" data-cat="all" class="cat-pill active-pill px-3 py-1.5 rounded-lg font-medium whitespace-nowrap">Tümü</button>
-          <button onclick="setCategory('Anti-Cheat & Güvenlik')" data-cat="Anti-Cheat & Güvenlik" class="cat-pill px-3 py-1.5 rounded-lg font-medium whitespace-nowrap">Anti-Cheat</button>
-          <button onclick="setCategory('Performans & FPS')" data-cat="Performans & FPS" class="cat-pill px-3 py-1.5 rounded-lg font-medium whitespace-nowrap">FPS &amp; Stutter</button>
-          <button onclick="setCategory('Çökme & Başlatma')" data-cat="Çökme & Başlatma" class="cat-pill px-3 py-1.5 rounded-lg font-medium whitespace-nowrap">Çökme</button>
-          <button onclick="setCategory('Ağ & Bağlantı')" data-cat="Ağ & Bağlantı" class="cat-pill px-3 py-1.5 rounded-lg font-medium whitespace-nowrap">Ağ &amp; Ping</button>
+        <div class="flex items-center gap-1.5 overflow-x-auto text-xs" id="categoryFilterWrapper">
+          <button type="button" onclick="setCategory('all', this)" data-cat="all" class="cat-pill px-3 py-1.5 rounded-lg font-bold bg-[#10b981] text-white border border-[#34d399]/50 whitespace-nowrap">Tümü</button>
+          <button type="button" onclick="setCategory('Anti-Cheat & Güvenlik', this)" data-cat="Anti-Cheat & Güvenlik" class="cat-pill px-3 py-1.5 rounded-lg font-medium bg-white/5 text-gray-300 hover:text-white border border-white/10 whitespace-nowrap">Anti-Cheat</button>
+          <button type="button" onclick="setCategory('Performans & FPS', this)" data-cat="Performans & FPS" class="cat-pill px-3 py-1.5 rounded-lg font-medium bg-white/5 text-gray-300 hover:text-white border border-white/10 whitespace-nowrap">FPS &amp; Stutter</button>
+          <button type="button" onclick="setCategory('Çökme & Başlatma', this)" data-cat="Çökme & Başlatma" class="cat-pill px-3 py-1.5 rounded-lg font-medium bg-white/5 text-gray-300 hover:text-white border border-white/10 whitespace-nowrap">Çökme</button>
+          <button type="button" onclick="setCategory('Ağ & Bağlantı', this)" data-cat="Ağ & Bağlantı" class="cat-pill px-3 py-1.5 rounded-lg font-medium bg-white/5 text-gray-300 hover:text-white border border-white/10 whitespace-nowrap">Ağ &amp; Ping</button>
         </div>
       </div>
 
@@ -1007,28 +1007,29 @@
               <span id="aiModeBadge" class="oc-badge oc-badge-accent self-start">Canlı Analiz</span>
             </div>
 
-            <form id="aiTroubleshootForm" onsubmit="submitAiAnalysis(event)" class="space-y-4">
+            <form id="aiTroubleshootForm" onsubmit="submitAiDiagnostic(event)" class="space-y-4">
               <!-- Honeypot -->
               <div class="hidden" aria-hidden="true">
-                <input id="aiHpWebsiteInput" type="text" name="website_url_hp" tabindex="-1" autocomplete="off" />
+                <input id="aiLabHoneypot" type="text" name="website_url_hp" tabindex="-1" autocomplete="off" />
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="aiGameSelect" class="block text-xs font-bold text-gray-200 mb-1.5">Oyun Adı *</label>
+                  <label for="aiLabGameInput" class="block text-xs font-bold text-gray-200 mb-1.5">Oyun Adı *</label>
                   <input
-                    id="aiGameSelect"
+                    id="aiLabGameInput"
                     type="text"
                     list="allGamesDatalist"
                     required
                     placeholder="Örn: GTA 6, Valorant, CS2, Bannerlord..."
                     class="w-full bg-[#0b101b] text-base sm:text-sm text-white rounded-xl px-3.5 py-2.5 border border-white/15 focus:outline-none focus:border-[#34d399]"
                   />
+                  <div id="aiLabSmartHint" class="text-[11px] text-[#34d399] mt-1 min-h-[16px]"></div>
                 </div>
                 <div>
-                  <label for="aiErrorCodeInput" class="block text-xs font-bold text-gray-200 mb-1.5">Hata Kodu veya Başlık (Opsiyonel)</label>
+                  <label for="aiLabErrorCode" class="block text-xs font-bold text-gray-200 mb-1.5">Hata Kodu veya Başlık (Opsiyonel)</label>
                   <input
-                    id="aiErrorCodeInput"
+                    id="aiLabErrorCode"
                     type="text"
                     placeholder="Örn: ERR_GFX_STATE, VAN 9003, 0x887A0006"
                     class="w-full bg-[#0b101b] text-base sm:text-sm text-white rounded-xl px-3.5 py-2.5 border border-white/15 focus:outline-none focus:border-[#34d399] font-mono"
@@ -1037,9 +1038,9 @@
               </div>
 
               <div>
-                <label for="aiSymptomInput" class="block text-xs font-bold text-gray-200 mb-1.5">Sorun Detayı (Ne zaman ve nasıl oluyor?) *</label>
+                <label for="aiLabDescription" class="block text-xs font-bold text-gray-200 mb-1.5">Sorun Detayı (Ne zaman ve nasıl oluyor?) *</label>
                 <textarea
-                  id="aiSymptomInput"
+                  id="aiLabDescription"
                   rows="3"
                   required
                   placeholder="Örn: Oyunu açtıktan 2 dakika sonra siyah ekran verip ERR_GFX_STATE uyarısıyla masaüstüne atıyor..."
@@ -1057,18 +1058,18 @@
                 <div class="mt-4 pt-4 border-t border-white/10 space-y-4">
                   <div>
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                      <label for="aiSpecsInput" class="text-xs font-bold text-gray-200">Sistem Özellikleri (GPU / CPU / RAM / Windows)</label>
+                      <label for="aiLabSpecs" class="text-xs font-bold text-gray-200">Sistem Özellikleri (GPU / CPU / RAM / Windows)</label>
                       <button
                         type="button"
                         id="detectHardwareBtn"
-                        onclick="detectSystemHardware()"
+                        onclick="triggerHardwareAutoDetect()"
                         class="oc-btn oc-btn-secondary !min-h-[36px] !py-1 !px-3 text-xs"
                       >
                         Donanımımı Otomatik Algıla
                       </button>
                     </div>
                     <input
-                      id="aiSpecsInput"
+                      id="aiLabSpecs"
                       type="text"
                       placeholder="Örn: Windows 11, Ryzen 5 5600, RTX 4060, 16GB RAM"
                       class="w-full bg-[#0b101b] text-base sm:text-sm text-white rounded-xl px-3.5 py-2.5 border border-white/15 focus:outline-none focus:border-[#34d399]"
@@ -1233,7 +1234,18 @@
         </div>
 
         <!-- AI Sonuç Çıktısı -->
-        <div id="aiResultContainer" class="hidden"></div>
+        <div id="aiLabResultCard" class="hidden oc-card p-6 sm:p-8 space-y-4" style="border-top: 3px solid #10b981 !important;">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-3">
+            <div class="flex items-center gap-2.5">
+              <span id="aiResultModeBadge" class="oc-badge oc-badge-accent font-extrabold">AI Analiz</span>
+              <span id="aiResultConfidence" class="text-xs sm:text-sm font-bold text-white">Adım Adım Teknik Çözüm Rehberi</span>
+            </div>
+            <button type="button" onclick="document.getElementById('aiLabResultCard').classList.add('hidden')" class="oc-btn oc-btn-ghost !min-h-[36px] !py-1 !px-3 text-xs">Kapat ✕</button>
+          </div>
+          <div id="aiResultSafetyBanner" class="hidden space-y-2"></div>
+          <div id="aiLabResultContent" class="ai-markdown text-sm text-gray-200 leading-relaxed space-y-3"></div>
+          <div id="aiResultVoteBar" class="pt-4 border-t border-white/10"></div>
+        </div>
       </section>
 
       <!-- 5. TOPLULUK FORUMU (Sayfanın Alt Kısmında) -->
@@ -1271,25 +1283,25 @@
             <div class="text-[#f472b6] font-extrabold mb-1">GTA 6 (Grand Theft Auto VI)</div>
             <div class="text-white font-semibold">GTA 6 Açılmıyor, ERR_GFX_STATE ve FPS Düşmesi Çözümü</div>
           </a>
-          <a href="./cozum/valorant-van-9003-tpm-2-0-secure-boot-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #f43f5e !important;">
+          <a href="./cozum/valorant-van-9003-hatasi-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #f43f5e !important;">
             <div class="text-[#fb7185] font-bold mb-1">VALORANT</div>
             <div class="text-white font-semibold">VAN 9003 &amp; VAN 1067: Windows 11 TPM 2.0 ve Secure Boot Çözümü</div>
           </a>
-          <a href="./cozum/cs2-vac-oyun-oturumunuzu-dogrulayamadi-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #f59e0b !important;">
+          <a href="./cozum/cs2-vac-oyun-oturumunuzu-dogrulayamadi-hatasi-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #f59e0b !important;">
             <div class="text-[#fbbf24] font-bold mb-1">Counter-Strike 2</div>
             <div class="text-white font-semibold">VAC Oyun Oturumunuzu Doğrulayamadı Hatası Çözümü</div>
           </a>
-          <a href="./cozum/lol-sampiyon-secimi-sonrasi-yeniden-baglan-hatasi.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #3b82f6 !important;">
+          <a href="./cozum/lol-vanguard-van-128-ve-siyah-ekran-hatasi-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #3b82f6 !important;">
             <div class="text-[#60a5fa] font-bold mb-1">League of Legends</div>
-            <div class="text-white font-semibold">Şampiyon Seçimi Sonrası Yeniden Bağlan (Reconnect) Döngüsü</div>
+            <div class="text-white font-semibold">LoL Vanguard VAN 128 ve Siyah Ekran Hatası Çözümü</div>
           </a>
-          <a href="./cozum/fivem-gta5-err-gfx-d3d-init-texture-loss-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #10b981 !important;">
+          <a href="./cozum/gta-5-fivem-early-exit-trap-ve-cokme-hatasi-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #10b981 !important;">
             <div class="text-[#34d399] font-bold mb-1">GTA V &amp; FiveM</div>
-            <div class="text-white font-semibold">ERR_GFX_D3D_INIT Çökmesi ve Harita Yüklenmeme Çözümü</div>
+            <div class="text-white font-semibold">GTA 5 / FiveM Early-Exit Trap ve Çökme Hatası Çözümü</div>
           </a>
-          <a href="./cozum/minecraft-exit-code-1-glfw-65542-hatasi-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #22c55e !important;">
+          <a href="./cozum/minecraft-exit-code-1-cikis-kodu-1-cozumu.html" class="oc-card oc-card-interactive p-3.5 block" style="border-left: 3px solid #22c55e !important;">
             <div class="text-[#4ade80] font-bold mb-1">Minecraft</div>
-            <div class="text-white font-semibold">Exit Code: 1 ve GLFW Error 65542 Sürücü Çökmesi Çözümü</div>
+            <div class="text-white font-semibold">Exit Code: 1 (Çıkış Kodu 1) ve Java/Mod Çökmesi Çözümü</div>
           </a>
         </div>
       </section>
@@ -1394,9 +1406,9 @@
     <span id="toastMessage">İşlem tamamlandı</span>
   </div>
 
-  <script src="./static/ui_components.js?v=20261120v4"></script>
-  <script src="./static/seed_data.js?v=20261120v4"></script>
-  <script src="./static/cloud_engine.js"></script>
-  <script src="./static/app.js?v=20261120v4"></script>
+  <script src="./static/ui_components.js?v=20261201v5"></script>
+  <script src="./static/seed_data.js?v=20261201v5"></script>
+  <script src="./static/cloud_engine.js?v=20261201v5"></script>
+  <script src="./static/app.js?v=20261201v5"></script>
 </body>
 </html>

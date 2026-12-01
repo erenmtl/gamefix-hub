@@ -449,7 +449,7 @@
             <button
               type="button"
               id="staticVoteUpBtn"
-              onclick="submitStaticPageVote(25, 'up')"
+              onclick="submitStaticPageVote(42, 'up')"
               class="oc-btn oc-btn-secondary text-xs font-bold"
             >
               <span>Evet</span>
@@ -458,7 +458,7 @@
             <button
               type="button"
               id="staticVoteDownBtn"
-              onclick="submitStaticPageVote(25, 'down')"
+              onclick="submitStaticPageVote(42, 'down')"
               class="oc-btn oc-btn-ghost text-xs font-bold"
             >
               <span>Hayır</span>
@@ -524,7 +524,7 @@
   <div id="mobileStickyActionBar" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[#141923]/95 backdrop-blur-md border-t border-white/15 px-4 py-2.5 flex items-center justify-between gap-3">
     <button
       type="button"
-      onclick="submitStaticPageVote(25, 'up'); document.getElementById('stage2PageVoteSection')?.scrollIntoView({behavior:'smooth'});"
+      onclick="submitStaticPageVote(42, 'up'); document.getElementById('stage2PageVoteSection')?.scrollIntoView({behavior:'smooth'});"
       class="oc-btn oc-btn-primary flex-1 !min-h-[44px] text-xs font-bold"
     >
       <span>İşe yaradı</span>
@@ -677,7 +677,7 @@
         .then(function(r) { return r.ok ? r.json() : []; })
         .then(function(list) {
           if (!Array.isArray(list)) return;
-          var found = list.find(function(x) { return Number(x.id) === 25; });
+          var found = list.find(function(x) { return Number(x.id) === 42; });
           if (found) updateVoteUI(found);
         }).catch(function() {});
     })();
